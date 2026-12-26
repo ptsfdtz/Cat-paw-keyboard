@@ -1,29 +1,65 @@
-<!DOCTYPE html>
-<html lang="en">
-
+<!doctype html>
+<html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="src/style.css">
-    <script src="src/script.js"></script>
-    <title>Cat Paw Keyboard</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>猫爪键盘 · 键位编辑器</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="src/style.css">
+  <script defer src="src/script.js"></script>
 </head>
-
-<body class="body">
-    <div class="paw-container" id="pawContainer">
-        <button type="button" class="paw-center" id="pawCenter"></button>
-
-        <div class="paw-toes">
-            <button type="button" class="paw-toe" id="pawFirst"></button>
-            <button type="button" class="paw-toe" id="pawSecond"></button>
-            <button type="button" class="paw-toe" id="pawThird"></button>
-            <button type="button" class="paw-toe" id="pawFourth"></button>
-        </div>
-    </div>
-
-    <div class="theme-container" id="themeContainer">
-        <button type="button" class="change-theme" id="changeTheme"></button>
-    </div>
+<body>
+  <header>
+    <div class="brand"><svg viewBox="0 0 40 40" width="32" height="32" fill="currentColor" aria-hidden="true">
+      <ellipse cx="6" cy="15" rx="4" ry="6"/><ellipse cx="15" cy="8" rx="4" ry="6"/>
+      <ellipse cx="25" cy="8" rx="4" ry="6"/><ellipse cx="34" cy="15" rx="4" ry="6"/>
+      <path d="M6 30C6 25 13 17 20 17S34 25 34 30S28 37 23 35Q20 34 17 35C12 37 6 35 6 30Z"/>
+    </svg>猫爪键盘</div>
+    <button id="changeTheme" type="button">深色模式</button>
+  </header>
+  <main>
+    <section class="preview" aria-label="键位预览">
+      <div class="paw-container" id="pawContainer">
+        <button id="pawFirst" class="toe" type="button"></button>
+        <button id="pawSecond" class="toe" type="button"></button>
+        <button id="pawThird" class="toe" type="button"></button>
+        <button id="pawFourth" class="toe" type="button"></button>
+        <button id="pawCenter" type="button"></button>
+      </div>
+      <p>选择一块肉垫，编辑对应的键位。</p>
+    </section>
+    <section class="editor" aria-labelledby="title">
+      <span class="kicker">本地布局 · 5 键</span>
+      <h1 id="title">键位编辑器</h1>
+      <div class="presets" aria-label="布局预设" role="group">
+        <button type="button" data-preset="arrows">方向键</button>
+        <button type="button" data-preset="edit">文本编辑</button>
+        <button type="button" data-preset="digits">数字键</button>
+      </div>
+      <div class="field">
+        <label for="key" id="active"></label>
+        <output id="current" for="key modifiers"></output>
+      </div>
+      <select id="key"></select>
+      <fieldset id="modifiers">
+        <legend>组合键</legend>
+        <label><input type="checkbox" value="Ctrl"> Ctrl</label>
+        <label><input type="checkbox" value="Shift"> Shift</label>
+        <label><input type="checkbox" value="Alt"> Alt</label>
+        <label><input type="checkbox" value="Meta"> ⌘ / Win</label>
+      </fieldset>
+      <p id="duplicate"></p>
+      <div class="actions">
+        <button type="button" id="undo" disabled>撤销</button>
+        <button type="button" id="import">导入</button>
+        <input id="file" type="file" accept="application/json,.json" hidden>
+        <button type="button" id="export">导出 JSON</button>
+      </div>
+      <p id="status" role="status"></p>
+    </section>
+  </main>
+  <footer>仅在浏览器中设计和预览布局。不会触发系统快捷键、连接设备或写入固件。</footer>
+  <noscript>请启用 JavaScript 编辑键位。</noscript>
 </body>
-
 </html>
